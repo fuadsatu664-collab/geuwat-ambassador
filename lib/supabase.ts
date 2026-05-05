@@ -129,16 +129,20 @@ function createMockSupabase() {
   return mock
 }
 
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+
 const useMock =
   process.env.NEXT_PUBLIC_USE_SUPABASE_MOCK === 'true' ||
-  !process.env.NEXT_PUBLIC_SUPABASE_URL ||
-  !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  !supabaseUrl ||
+  !supabaseAnonKey ||
+  !/^https?:\/\//i.test(supabaseUrl)
 
 export const supabase: SupabaseClient<Database> | any = useMock
   ? createMockSupabase()
   : createClient<Database>(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+      supabaseUrl!,
+      supabaseAnonKey!,
     )
 
 export const supabaseLoose = supabase
