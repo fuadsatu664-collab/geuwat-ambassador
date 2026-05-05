@@ -1,0 +1,34 @@
+/* Dashboard Page Specific Styles - Only Used Classes */
+
+/* Used Classes */
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+.dashboard-view-stack {
+  position: relative;
+}
+
+.dashboard-view-panel {
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.dashboard-view-panel.active {
+  opacity: 1;
+  transform: translateY(0);
+  position: relative;
+  pointer-events: auto;
+}
+
+.dashboard-view-panel.inactive {
+  opacity: 0;
+  transform: translateY(4px);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
