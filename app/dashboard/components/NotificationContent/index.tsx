@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Bell, CheckCircle, AlertCircle, Info, Star } from 'lucide-react'
 import { useAuth } from '@/contexts/MemberAuthContext'
-import { listGeneralUpdatesRange, listNotificationsRange, markNotificationRead } from '@/lib/mock/mockDb'
+import { listGeneralUpdatesRange, listNotificationsRange, markNotificationRead, resetMockDb } from '@/lib/mock/mockDb'
 import type { Notification, GeneralUpdate } from '@/types/database'
 
 const PAGE_SIZE = 10
@@ -129,6 +129,8 @@ const NotificationContent: React.FC = () => {
       isFetchingRef.current = false
       return
     }
+    // Reset mock db to clear old cached data
+    resetMockDb()
     const timerId = window.setTimeout(() => {
       void fetchNotifications(false)
     }, 0)

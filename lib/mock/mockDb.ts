@@ -32,26 +32,7 @@ const seedDb = (): StoredDb => {
         read_at: null,
       },
     ],
-    generalUpdates: [
-      {
-        id: 'g-1',
-        title: 'Update',
-        type: 'info',
-        content: 'Ini contoh general update (mock).',
-        is_active: true,
-        published_at: null,
-        created_at: iso(now - 1000 * 60 * 10),
-      },
-      {
-        id: 'g-2',
-        title: 'Tips',
-        type: 'tip',
-        content: 'Gunakan sidebar untuk pindah menu.',
-        is_active: true,
-        published_at: null,
-        created_at: iso(now - 1000 * 60 * 60 * 6),
-      },
-    ],
+    generalUpdates: [],
   }
 }
 
@@ -142,4 +123,14 @@ export function approvePairingByCode(code: string): { success: boolean; error?: 
     return { success: true }
   }
   return { success: false, error: 'Kode pairing tidak valid.' }
+}
+
+export function resetMockDb() {
+  dbCache = null
+  if (typeof window === 'undefined') return
+  try {
+    window.localStorage.removeItem(STORAGE_KEY)
+  } catch {
+    // ignore
+  }
 }

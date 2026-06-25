@@ -99,19 +99,18 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ isOpen, setIsOpen, 
     <>
       {/* Mobile Overlay */}
       {isOpen && (
-        <div 
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[90] md:hidden"
+        <div
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[90]"
           onClick={() => setIsOpen(false)}
         />
       )}
 
       {/* Sidebar Container */}
-      <aside 
+      <aside
         className={`
-          fixed top-0 left-0 z-[100] min-h-screen h-[100dvh] md:h-screen w-60 sm:w-64 bg-slate-950/90 border-r border-purple-900/30 backdrop-blur-xl 
+          fixed top-0 left-0 z-[100] min-h-screen h-[100dvh] md:h-screen w-60 sm:w-64 bg-black border-r border-purple-900/30 backdrop-blur-xl
           transform transition-transform duration-300 ease-in-out flex flex-col overflow-hidden pb-[calc(env(safe-area-inset-bottom)+16px)]
           ${isOpen ? 'translate-x-0' : '-translate-x-full'}
-          md:relative md:h-screen md:translate-x-0 md:transform-none
         `}
       >
         {/* Logo/Header */}
