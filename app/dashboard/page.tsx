@@ -2,7 +2,7 @@
 
 import React, { useState, lazy, Suspense, useEffect, useRef, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
-import { Menu, X } from 'lucide-react'
+import { Menu } from 'lucide-react'
 import { useAuth } from '@/contexts/MemberAuthContext'
 import DashboardSidebar from './components/DashboardSidebar'
 import './dashboard.css'
@@ -128,7 +128,7 @@ function DashboardContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-950 text-slate-300 flex items-center justify-center">
+      <div className="min-h-screen bg-black text-slate-300 flex items-center justify-center">
         <div className="text-sm">Memuat dashboard...</div>
       </div>
     )
@@ -152,39 +152,19 @@ function DashboardContent() {
       </div>
 
       {/* Main Content Area */}
-      <main className="flex-1 flex flex-col min-h-screen md:h-screen overflow-hidden relative">
+      <main className="flex-1 flex flex-col min-h-screen md:h-screen overflow-hidden relative bg-black">
         {/* Background Gradients/Effects - Nebula Style */}
         <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] bg-purple-900/20 rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-indigo-900/10 rounded-full blur-[100px] pointer-events-none" />
 
-        {/* Mobile Header */}
-        <header className="md:hidden flex items-center justify-between p-4 border-b border-white/10 bg-slate-950/50 backdrop-blur-md z-40">
-          <div className="flex items-center gap-2">
-            <button
-              onClick={toggleSidebar}
-              className="p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
-              data-tour="dashboard-mobile-menu-toggle"
-              aria-label={isSidebarOpen ? 'Close dashboard menu' : 'Open dashboard menu'}
-            >
-              {isSidebarOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-            <span className="font-display font-bold text-lg text-white">GEUWAT AMBASSADOR</span>
-          </div>
-        </header>
-
-        {/* Desktop Header */}
-        <header className="hidden md:flex relative z-10 border-b border-white/10 bg-slate-950/50 backdrop-blur-md">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-            <div className="flex items-center justify-center">
-              <div className="flex flex-col items-center text-center">
-                <h1 className="text-3xl font-display font-bold text-white capitalize" data-tour="dashboard-title">
-                  {currentView}
-                </h1>
-                <p className="text-slate-400 mt-1 font-mono text-sm">Manage your learning journey</p>
-              </div>
-            </div>
-          </div>
-        </header>
+        {/* Hamburger Menu Button */}
+        <button
+          onClick={toggleSidebar}
+          className="absolute top-4 left-4 z-50 p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+          aria-label={isSidebarOpen ? 'Close dashboard menu' : 'Open dashboard menu'}
+        >
+          <Menu className="w-6 h-6" />
+        </button>
 
         {/* Content Scrollable Area */}
         <div ref={scrollContainerRef} className="flex-1 overflow-y-auto p-4 md:p-8 lg:p-12 scroll-smooth">
